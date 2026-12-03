@@ -1,0 +1,5 @@
+{
+  "versionCode": 210,
+  "versionName": "2.1.0",
+  "releaseNotes": "新增手机端一键检查更新（默认直连局域网电脑，支持扩展 GitHub Releases 云端源）；内置磨耳朵 2.0 断点记忆与 10 单元全量听词、补全 333 条生活化例句及全书 OCR 修复。"
+}

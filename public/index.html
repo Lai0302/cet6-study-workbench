@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffdfa" />
+  <title>CET6 WordFlow · 英语六级全能备考台</title>
+  <link rel="stylesheet" href="/style.css?v=11" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-badge">CET-6</span>
+          <div>
+            <div class="brand-title">WordFlow 备考台</div>
+            <div class="brand-sub">晓艳六级全套资料集成版</div>
+          </div>
+        </div>
+        <button id="btnCountdownPill" class="exam-countdown-pill" title="查看 12月12日 15:00 六级 15 天冲刺作战图">
+          <span>🎯 12.12 六级倒计时</span>
+          <strong id="sidebarCountdownText">-- 天</strong>
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索全书 7,600+ 单词或释义 (按 /)" autocomplete="off" />
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+
+      <div class="part-tabs" role="tablist">
+        <button class="part-tab active" data-tab="part1">Part 1 核心</button>
+        <button class="part-tab" data-tab="part2">Part 2 基础</button>
+        <button class="part-tab" data-tab="ebb">抗遗忘打卡</button>
+        <button class="part-tab" data-tab="planner">15天冲刺</button>
+      </div>
+      <div class="skill-tabs-wrap">
+        <div class="skill-tabs-label">专项突破 &amp; 历年全真模考</div>
+        <div class="skill-tabs" role="tablist">
+          <button class="part-tab skill-tab" data-tab="writing">✍️ 写译</button>
+          <button class="part-tab skill-tab" data-tab="listening">🎧 听力</button>
+          <button class="part-tab skill-tab" data-tab="reading">📚 阅读</button>
+          <button class="part-tab skill-tab exam-tab" data-tab="exam">📝 真题模考</button>
+        </div>
+        <button class="part-tab skill-tab eargrind-tab" data-tab="eargrind">🎧 磨耳朵 · 上班后台听词</button>
+      </div>
+
+      <div id="sidebarBody" class="sidebar-body">
+        <div id="part1Controls" class="part1-controls">
+          <label class="inline-check" title="开启后，刷 Part 1 课时将把原书 * 扩展派生词一并纳入听读卡片流（共 3,339 词）">
+            <input type="checkbox" id="chkIncludeDerived" />
+            <span>含 <strong>* 扩展词</strong> 全量刷 (3,339词)</span>
+          </label>
+        </div>
+        <div id="unitTreePart1" class="unit-tree"></div>
+        <div id="unitTreePart2" class="unit-tree hidden"></div>
+        <div id="reviewPanel" class="review-panel hidden">
+          <div class="review-section">
+            <div class="review-heading">艾宾浩斯 1+7 到期与专项回炉</div>
+            <button id="btnDrillDueSidebar" class="review-action-card due-card">
+              <div class="rac-left">
+                <span class="rac-icon due">⏰</span>
+                <div>
+                  <div class="rac-title">立即刷当前到期词</div>
+                  <div class="rac-sub" id="dueTotalLabel">0 个到期需复习</div>
+                </div>
+              </div>
+              <span class="rac-go">开刷 →</span>
+            </button>
+            <button id="btnDrillFuzzy" class="review-action-card">
+              <div class="rac-left">
+                <span class="rac-icon fuzzy">!</span>
+                <div>
+                  <div class="rac-title">模糊 / 错词回炉本</div>
+                  <div class="rac-sub" id="fuzzyTotalLabel">0 个待巩固单词</div>
+                </div>
+              </div>
+              <span class="rac-go">开刷 →</span>
+            </button>
+            <button id="btnDrillFav" class="review-action-card">
+              <div class="rac-left">
+                <span class="rac-icon fav">★</span>
+                <div>
+                  <div class="rac-title">我的生词收藏夹</div>
+                  <div class="rac-sub" id="favTotalLabel">0 个收藏单词</div>
+                </div>
+              </div>
+              <span class="rac-go">开刷 →</span>
+            </button>
+          </div>
+
+          <div class="review-section">
+            <div class="review-heading">按单元打开抗遗忘打卡表</div>
+            <div id="ebbUnitList" class="ebb-unit-nav"></div>
+          </div>
+        </div>
+        <div id="plannerSidebarPanel" class="review-panel hidden">
+          <div class="review-section">
+            <div class="review-heading">12.12 冲刺作战导航</div>
+            <button class="review-action-card" data-planner-tab="sprint">
+              <div class="rac-left">
+                <span class="rac-icon due">🔥</span>
+                <div>
+                  <div class="rac-title">15 天绝杀日历</div>
+                  <div class="rac-sub" id="sprintDoneSummary">已完成 0 / 0 项</div>
+                </div>
+              </div>
+              <span class="rac-go">查看 →</span>
+            </button>
+            <button class="review-action-card" data-planner-tab="exam">
+              <div class="rac-left">
+                <span class="rac-icon fav">📊</span>
+                <div>
+                  <div class="rac-title">六级题型分值 &amp; 时间表</div>
+                  <div class="rac-sub">15:00–17:25 考场节奏</div>
+                </div>
+              </div>
+              <span class="rac-go">查看 →</span>
+            </button>
+            <button class="review-action-card" data-planner-tab="official">
+              <div class="rac-left">
+                <span class="rac-icon fuzzy">📖</span>
+                <div>
+                  <div class="rac-title">官方规划 &amp; 题型全览</div>
+                  <div class="rac-sub">词汇 / 写译 / 听力 / 阅读</div>
+                </div>
+              </div>
+              <span class="rac-go">查看 →</span>
+            </button>
+          </div>
+        </div>
+        <div id="writingSidebarPanel" class="review-panel hidden"></div>
+        <div id="listeningSidebarPanel" class="review-panel hidden"></div>
+        <div id="readingSidebarPanel" class="review-panel hidden"></div>
+        <div id="examSidebarPanel" class="review-panel hidden"></div>
+        <div id="eargrindSidebarPanel" class="review-panel hidden"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="overall-stats">
+          <span>全书已掌握：<strong id="overallMastered">0</strong> / <strong id="overallTotal">0</strong></span>
+          <span>今日：<strong id="todayReviewed">0</strong> 词</span>
+        </div>
+        <button id="sidebarSyncStrip" class="sidebar-sync-strip desktop-only" title="点击查看局域网同步设置与配对码">
+          <span class="sss-wifi" id="sidebarWifiText">📶 Wi-Fi 检测中</span>
+          <span class="sss-code" id="sidebarPairBadge">配对码 ------</span>
+        </button>
+        <div class="footer-sub-row">
+          <span id="lastSavedText">同步就绪</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Study Stage -->
+    <main class="main-stage">
+      <div id="studyWorkspace" class="study-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnToggleSidebar" class="icon-btn" title="展开/收起目录 (B)">☰</button>
+          <div class="crumb-group">
+            <span id="crumbLesson" class="crumb-lesson">加载中...</span>
+            <span id="crumbCluster" class="crumb-cluster hidden"></span>
+            <button id="btnMindmap" class="pill-btn mindmap-btn hidden" title="查看本组原书词群导图 (G)">
+              🗺 <span class="m-hide-txt">词群导图</span> <kbd>G</kbd>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="lesson-progress-wrap">
+            <div class="lesson-progress-meta">
+              <span id="progressPos">0 / 0</span>
+              <span class="dot">·</span>
+              <span class="meta-ok">熟 <strong id="lessonMasteredCount">0</strong></span>
+              <span class="meta-fuzzy">糊 <strong id="lessonFuzzyCount">0</strong></span>
+              <span id="roundBadge" class="round-badge hidden">回炉第 2 轮</span>
+            </div>
+            <div class="progress-track">
+              <div id="lessonProgressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btnMaskMode" class="pill-btn" title="遮罩自测模式 (M)">
+            <span>🙈<span class="m-hide-txt"> 自测遮罩</span></span> <kbd>M</kbd>
+          </button>
+          <button id="btnAutoAdvance" class="pill-btn" title="解放双手自动连播 (A)">
+            <span>🔁 自动连播</span> <kbd>A</kbd>
+          </button>
+          <button id="btnSaveProgress" class="pill-btn save-btn" title="立即保存学习进度到本地磁盘 (⌘S / Ctrl+S)">
+            <span>💾<span class="m-hide-txt"> 保存</span></span>
+            <span id="saveStatusHint" class="save-hint"></span>
+          </button>
+          <button id="btnLanSyncTop" class="pill-btn sync-pill hidden" title="局域网 Wi-Fi 与电脑一键双向同步">🔄<span class="m-hide-txt"> 同步</span></button>
+          <button id="btnWidthPreset" class="pill-btn desktop-only" title="点击切换电脑端中间区域宽度 (标准 / 宽屏 / 超宽 / 铺满)">↔ 宽屏</button>
+          <button id="btnSettings" class="pill-btn" title="语音、界面宽度与跟读节奏设置">⚙<span class="m-hide-txt"> 设置</span></button>
+          <button id="btnShortcuts" class="icon-btn desktop-only" title="键盘快捷键说明 (?)">?</button>
+        </div>
+      </header>
+
+      <div id="autoplayUnlockBanner" class="unlock-banner hidden">
+        <span>🔇 浏览器首次访问需要一次交互以解锁自动播音 —— 按任意方向键 / <kbd>Space</kbd> 或点击此处立即开始出声</span>
+      </div>
+
+      <section class="card-viewport">
+        <!-- Loading State -->
+        <div id="loadingState" class="empty-state">
+          <div class="spinner"></div>
+          <p>正在载入《英语六级你还在背单词吗》全书词库...</p>
+        </div>
+
+        <!-- Word Card (Part 1 & Part 2 unified editorial design) -->
+        <article id="wordCard" class="word-card hidden">
+          <!-- Card Header (Peach Banner matching screenshot) -->
+          <div id="cardHeader" class="card-header">
+            <div class="card-header-left">
+              <div class="filmstrip-badge" id="cardNum">01</div>
+              <div class="headword-block">
+                <div class="headword-row">
+                  <h1 id="cardWord" class="headword">ambition</h1>
+                  <span id="cardPhonetic" class="phonetic">/æmˈbɪʃn/</span>
+                  <button id="btnPlayWord" class="audio-chip" title="朗读单词 (W)">
+                    <span class="wave-bars" id="wordWave"><i></i><i></i><i></i></span>
+                    <span>🔊</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-header-right">
+              <div id="cardFlames" class="flames" title="近十年六级考频">🔥🔥🔥</div>
+              <button id="btnFavorite" class="star-btn" title="加入/移出生词收藏 (F)">☆</button>
+              <span id="cardStatusPill" class="status-pill hidden"></span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body">
+            <!-- Meaning -->
+            <div id="meaningWrap" class="meaning-wrap">
+              <div id="cardMeaning" class="meaning-text"></div>
+              <div id="maskCover" class="mask-cover hidden">
+                <div class="mask-prompt">🙈 遮罩自测中 · 先听音回忆词义与拼写</div>
+                <button id="btnRevealMask" class="reveal-btn">按 <kbd>Space</kbd> 或点击揭晓答案 &amp; 播放例句</button>
+              </div>
+            </div>
+
+            <!-- Mnemonic Box (记) -->
+            <div id="tipWrap" class="tip-box hidden">
+              <div class="tip-badge-col">
+                <span class="ji-icon">记</span>
+                <span id="tipTypePill" class="tip-type-pill">谐音</span>
+              </div>
+              <div id="cardTip" class="tip-text"></div>
+            </div>
+
+            <!-- Example Sentence (例) -->
+            <div id="exampleWrap" class="example-box hidden" title="点击或按 S 重播例句">
+              <div class="ex-row">
+                <span class="li-icon">例</span>
+                <div class="ex-content">
+                  <div class="ex-en-row">
+                    <p id="cardExEn" class="ex-en"></p>
+                    <button id="btnPlaySentence" class="audio-chip small" title="仅朗读例句 (S)">
+                      <span class="wave-bars" id="sentWave"><i></i><i></i><i></i></span>
+                      <span>🔊 例句</span>
+                    </button>
+                  </div>
+                  <p id="cardExCn" class="ex-cn"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Derivations (扩) -->
+            <div id="derivWrap" class="deriv-box hidden">
+              <span class="kuo-icon">扩</span>
+              <div id="cardDerivs" class="deriv-list"></div>
+            </div>
+
+            <!-- Book page footer inside card -->
+            <div class="card-meta-footer">
+              <div class="card-meta-left">
+                <span id="cardPageRef">原书第 002 页</span>
+                <span id="cardPartTag">Part 01 · 词以群记</span>
+              </div>
+              <div id="cardEbbStrip" class="card-ebb-strip hidden" title="点击格子可直接打卡该艾宾浩斯记忆周期"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lesson Complete Panel -->
+        <div id="completePanel" class="complete-panel hidden">
+          <div class="complete-emoji">🎉</div>
+          <h2 id="completeTitle">本课已刷完！</h2>
+          <p id="completeSubtitle" class="complete-sub"></p>
+          <div class="complete-stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="statTotal">0</div>
+              <div class="stat-lbl">本轮单词数</div>
+            </div>
+            <div class="stat-box ok">
+              <div class="stat-val" id="statMastered">0</div>
+              <div class="stat-lbl">已记住</div>
+            </div>
+            <div class="stat-box warn">
+              <div class="stat-val" id="statFuzzy">0</div>
+              <div class="stat-lbl">模糊待巩固</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statAccuracy">0%</div>
+              <div class="stat-lbl">一次记住率</div>
+            </div>
+          </div>
+          <div class="complete-actions">
+            <button id="btnReviewRound" class="btn-amber hidden">🔥 回炉本课模糊词 (<span id="fuzzyRoundCount">0</span> 词) <kbd>Enter</kbd></button>
+            <button id="btnNextLesson" class="btn-primary">➡️ 下一课 <kbd>→</kbd></button>
+            <button id="btnRestartLesson" class="btn-ghost">🔄 重刷本课</button>
+          </div>
+        </div>
+
+        <!-- Empty Review Queue Panel -->
+        <div id="emptyQueuePanel" class="complete-panel hidden">
+          <div class="complete-emoji">✨</div>
+          <h2 id="emptyQueueTitle">当前队列为空</h2>
+          <p id="emptyQueueSub" class="complete-sub">还没有需要巩固的单词，继续刷主线课程吧！</p>
+          <button id="btnBackToStudy" class="btn-primary">返回主线课程</button>
+        </div>
+      </section>
+
+      <!-- Live Audio Rhythm & Keyboard Action Dock -->
+      <footer class="bottom-dock">
+        <div class="rhythm-bar">
+          <div class="rhythm-status">
+            <span id="rhythmPhaseDot" class="phase-dot idle"></span>
+            <span id="rhythmPhaseText">准备就绪</span>
+            <div class="pause-meter-track">
+              <div id="pauseMeterFill" class="pause-meter-fill"></div>
+            </div>
+          </div>
+          <div class="rhythm-quick-controls">
+            <button id="btnAccentToggle" class="mini-pill" title="切换美音/英音">🇺🇸 美音</button>
+            <button id="btnSpeedToggle" class="mini-pill" title="切换朗读倍速">1.0x</button>
+            <button id="btnAutoPlayToggle" class="mini-pill active" title="切换切词自动播音">自动出声: 开</button>
+          </div>
+        </div>
+
+        <div class="keyboard-dock">
+          <button id="btnPrev" class="kbd-btn prev">
+            <span class="kbd-key">← / H</span>
+            <span class="kbd-label">上一个</span>
+          </button>
+          <button id="btnFuzzy" class="kbd-btn fuzzy">
+            <span class="kbd-key">↓ / X / K</span>
+            <span class="kbd-label">模糊 · 加入回炉</span>
+          </button>
+          <button id="btnReplay" class="kbd-btn replay">
+            <span class="kbd-key">Space</span>
+            <span class="kbd-label" id="replayBtnLabel">重播 (词 + 例句)</span>
+          </button>
+          <button id="btnMastered" class="kbd-btn mastered">
+            <span class="kbd-key">→ / Enter / J</span>
+            <span class="kbd-label">记住了，下一个</span>
+          </button>
+        </div>
+      </footer>
+      </div> <!-- end #studyWorkspace -->
+
+      <!-- Workspace 2: Interactive 1+7 Ebbinghaus Workbook -->
+      <section id="ebbWorkspace" class="workspace-pane hidden">
+        <header class="ws-header">
+          <div class="ws-title-group">
+            <button class="icon-btn js-toggle-sidebar" title="展开/收起目录">☰</button>
+            <div>
+              <h2>📅 六级核心词 · 艾宾浩斯 1+7 抗遗忘打卡本</h2>
+              <p class="ws-sub">同步《六级英语核心词 艾宾浩斯抗遗忘打卡》全书 10 单元 40 课（2,158 核心词 + 1,181 * 扩展词）</p>
+            </div>
+          </div>
+          <div class="ws-actions">
+            <button id="btnEbbDrillDue" class="btn-amber">⏰ 听读刷到期词 (<span id="ebbDueBadge">0</span>)</button>
+            <button id="btnEbbBrushLesson" class="btn-primary">▶ 卡片刷本课</button>
+            <button id="btnEbbSave" class="pill-btn save-btn">💾 保存</button>
+            <button id="btnEbbBack" class="pill-btn">← 返回刷词</button>
+          </div>
+        </header>
+
+        <div class="ebb-toolbar">
+          <div class="ebb-selectors">
+            <select id="ebbUnitSelect"></select>
+            <select id="ebbLessonSelect"></select>
+            <div class="ebb-filter-group">
+              <button class="ebb-filter active" data-filter="all">全部</button>
+              <button class="ebb-filter" data-filter="due">⏰ 仅到期</button>
+              <button class="ebb-filter" data-filter="unstarted">○ 未学</button>
+              <button class="ebb-filter" data-filter="core">仅核心词</button>
+            </div>
+          </div>
+          <div class="ebb-tools-right">
+            <button id="btnEbbMaskCn" class="pill-btn">🙈 遮住中文释义</button>
+            <button id="btnEbbMarkFirstAll" class="pill-btn" title="将本课所有未开始词统一打上「首次学习」卡，5分钟后自动提醒复盘">✓ 本课批量打首次卡</button>
+          </div>
+        </div>
+
+        <div class="ebb-table-wrap">
+          <table class="ebb-grid-table">
+            <thead>
+              <tr>
+                <th rowspan="2" class="col-num">序号</th>
+                <th rowspan="2" class="col-word">单词 (点击发音)</th>
+                <th rowspan="2" class="col-ipa">音标</th>
+                <th rowspan="2" class="col-mean">词性及释义</th>
+                <th rowspan="2" class="col-stage">首次<br />学习</th>
+                <th colspan="3" class="col-group">短期记忆复习</th>
+                <th colspan="4" class="col-group">长期记忆复习</th>
+              </tr>
+              <tr>
+                <th class="col-stage">5分</th>
+                <th class="col-stage">30分</th>
+                <th class="col-stage">12时</th>
+                <th class="col-stage">1天</th>
+                <th class="col-stage">2天</th>
+                <th class="col-stage">4天</th>
+                <th class="col-stage">7天</th>
+              </tr>
+            </thead>
+            <tbody id="ebbTableBody"></tbody>
+          </table>
+          <div id="ebbMobileCards" class="ebb-mobile-cards"></div>
+        </div>
+      </section>
+
+      <!-- Workspace 3: 15-Day Dec 12 Sprint Roadmap & Official Study Planner -->
+      <section id="plannerWorkspace" class="workspace-pane hidden">
+        <header class="ws-header">
+          <div class="ws-title-group">
+            <button class="icon-btn js-toggle-sidebar" title="展开/收起目录">☰</button>
+            <div>
+              <h2>🎯 12月12日 15:00 六级决战 · 15天冲刺作战地图</h2>
+              <p class="ws-sub">融合《学习规划建议》《你还在背单词吗》《艾宾浩斯打卡》《就这样过英语六级》《武林秘籍》全套备考节奏</p>
+            </div>
+          </div>
+          <div class="ws-actions">
+            <button id="btnPlannerSave" class="pill-btn save-btn">💾 保存打卡</button>
+            <button id="btnPlannerBack" class="pill-btn">← 返回刷词</button>
+          </div>
+        </header>
+
+        <div class="planner-scroll">
+          <!-- Countdown Hero -->
+          <div class="sprint-hero">
+            <div class="sprint-hero-left">
+              <div class="hero-tag">距离 2026年12月12日 15:00 六级开考</div>
+              <div class="hero-clock" id="heroCountdownClock">计算中...</div>
+              <div class="hero-quote" id="heroQuote">“行动是治愈恐惧的良药。乾坤未定，你我皆是黑马！” —— 晓艳老师武林秘籍</div>
+            </div>
+            <div class="sprint-hero-metrics">
+              <div class="metric-card">
+                <div class="m-label">Part 1 核心词</div>
+                <div class="m-val" id="metricP1">0 / 2158</div>
+                <div class="m-bar"><div id="metricP1Bar" style="width:0%"></div></div>
+              </div>
+              <div class="metric-card">
+                <div class="m-label">Part 2 基础词</div>
+                <div class="m-val" id="metricP2">0 / 4275</div>
+                <div class="m-bar"><div id="metricP2Bar" style="width:0%"></div></div>
+              </div>
+              <div class="metric-card">
+                <div class="m-label">艾宾浩斯已打卡</div>
+                <div class="m-val" id="metricEbb">0 / 3339</div>
+                <div class="m-bar"><div id="metricEbbBar" style="width:0%"></div></div>
+              </div>
+              <div class="metric-card">
+                <div class="m-label">15天任务完成</div>
+                <div class="m-val" id="metricSprint">0%</div>
+                <div class="m-bar"><div id="metricSprintBar" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Planner Sub-tabs -->
+          <div class="planner-subtabs">
+            <button class="p-subtab active" data-psub="sprint">🔥 15天冲刺日历 (11/27–12/12)</button>
+            <button class="p-subtab" data-psub="exam">📊 六级题型分值 &amp; 考场时间表</button>
+            <button class="p-subtab" data-psub="official">📖 官方备考建议 &amp; 后续板块蓝图</button>
+          </div>
+
+          <!-- Sub-panel 1: 15-Day Sprint Calendar -->
+          <div id="plannerSubSprint" class="planner-subpanel">
+            <div id="sprintDaysContainer" class="sprint-phases"></div>
+          </div>
+
+          <!-- Sub-panel 2: Exam Blueprint -->
+          <div id="plannerSubExam" class="planner-subpanel hidden">
+            <div class="info-card">
+              <h3>英语六级题型、分值与 15:00–17:25 考场黄金时间表</h3>
+              <table class="blueprint-table">
+                <thead>
+                  <tr>
+                    <th>考场时段</th>
+                    <th>试卷结构</th>
+                    <th>测试题型与题量</th>
+                    <th>分值占比 (710分制)</th>
+                    <th>晓艳实战策略</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>15:10 – 15:40</strong><br />(30分钟)</td>
+                    <td><strong>Ⅰ 写作</strong></td>
+                    <td>短文写作 1 题</td>
+                    <td><strong>15%</strong> (106.5分)</td>
+                    <td>用 25 分钟写完（三段式模板 + 满分句型），<strong>留 5 分钟提前预读听力选项</strong>！</td>
+                  </tr>
+                  <tr>
+                    <td><strong>15:40 – 16:10</strong><br />(30分钟)</td>
+                    <td><strong>Ⅱ 听力理解</strong></td>
+                    <td>长对话 8题(8%) + 篇章 7题(7%) + 讲话/报道/讲座 10题(20%)</td>
+                    <td><strong>35%</strong> (248.5分)</td>
+                    <td>视听一致 + 同义改写 + 听前勾画关键词；<strong>讲座/报道占 20% 是得分王</strong>，边听边涂卡！</td>
+                  </tr>
+                  <tr>
+                    <td><strong>16:15 – 16:55</strong><br />(40分钟)</td>
+                    <td><strong>Ⅲ 阅读理解</strong></td>
+                    <td>仔细阅读 10题(20%) + 长篇匹配 10题(10%) + 词汇理解 10题(5%)</td>
+                    <td><strong>35%</strong> (248.5分)</td>
+                    <td>推荐顺序：<strong>仔细阅读 (18m) → 长篇匹配 (15m) → 选词填空 (7m)</strong>，把高分题牢牢拿下！</td>
+                  </tr>
+                  <tr>
+                    <td><strong>16:55 – 17:25</strong><br />(30分钟)</td>
+                    <td><strong>Ⅳ 翻译</strong></td>
+                    <td>汉译英段落翻译 1 题</td>
+                    <td><strong>15%</strong> (106.5分)</td>
+                    <td>先定主干再加修饰，不会的词用上位词/同义解释替换，保证句式完整不留白！</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel 3: Official Plan + Phase 2 Modules -->
+          <div id="plannerSubOfficial" class="planner-subpanel hidden">
+            <div class="info-card">
+              <h3>《英语六级学习规划建议》官方四步闭环</h3>
+              <div class="official-grid">
+                <div class="off-box">
+                  <div class="off-tag">阶段 1 · 夯实基础（已上线 ✅）</div>
+                  <h4>《英语六级你还在背单词吗》+《艾宾浩斯打卡》</h4>
+                  <ul>
+                    <li>Part 1 词以群记：每天 2 个 Unit（冲刺版），利用词群导图查漏补缺，配合 1+7 艾宾浩斯周期防遗忘。</li>
+                    <li>Part 2 词以序记：4,275 基础大纲词无例句极速扫雷，只标生词快速过。</li>
+                  </ul>
+                </div>
+                <div class="off-box">
+                  <div class="off-tag">阶段 2 · 题型突破（已全部上线 ✅）</div>
+                  <h4>《就这样过英语六级》+《武林秘籍》互动实战</h4>
+                  <ul>
+                    <li><strong>✍️ 写作与翻译</strong>：12 大满分句型一键插入沙盒、4 大模板、5 篇真题/预测写作（含 25 分钟倒计时 + 字数灯 + 范文朗读）、4 篇真题/预测翻译双译文对照与 36 个高频词块自测。</li>
+                    <li><strong>🎧 听力理解</strong>：6 套 2024 真题男女英美混搭神经语音盲听判分、连读与英美音跟练实验室、信号词速听与“不听而猜”口诀。</li>
+                    <li><strong>📚 阅读理解</strong>：2 篇真题仔细阅读（含原文证据句定位高亮）、3 篇真题选词填空互动填词（词性提示 + 朗读）与 24 组高频同义替换自测。</li>
+                  </ul>
+                  <div class="day-jumps" style="margin-top:10px;">
+                    <button class="jump-chip blue" data-sprint-action="writing">✍️ 进入写译</button>
+                    <button class="jump-chip blue" data-sprint-action="listening">🎧 进入听力</button>
+                    <button class="jump-chip blue" data-sprint-action="reading">📚 进入阅读</button>
+                  </div>
+                </div>
+                <div class="off-box">
+                  <div class="off-tag">阶段 3 · 全真模考 &amp; 考前预测（已全部上线 ✅）</div>
+                  <h4>24 套真题/模拟卷 + 60 篇《专项预测》</h4>
+                  <ul>
+                    <li><strong>🔥 12 套最新真题详解</strong>（2025.12 / 2025.06 / 2024.12 / 2024.06）+ <strong>🩺 自我测评卷</strong> + <strong>🎯 3 套模拟预测卷</strong> + <strong>⚡ 8 套冲刺真题</strong>。</li>
+                    <li>内置高清原卷翻页、一键「试题 ⇄ 详解」切换、全真答题卡自动阅卷与 <strong>710 分制估分</strong>。</li>
+                    <li>完整索引《专项预测》30 篇易考范文 + 30 篇热点翻译预测，支持逐篇查阅与背诵打卡。</li>
+                  </ul>
+                  <div class="day-jumps" style="margin-top:10px;">
+                    <button class="jump-chip blue" data-sprint-action="exam:2025_12_s1">🔥 2025.12 真题</button>
+                    <button class="jump-chip blue" data-sprint-action="exam:self_eval_1">🩺 自我测评卷</button>
+                    <button class="jump-chip blue" data-sprint-action="exam:special">📖 60篇专项预测</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace 4: Writing & Translation Interactive Studio -->
+      <section id="writingWorkspace" class="workspace-pane hidden"></section>
+
+      <!-- Workspace 5: Listening Blind-Listen & Phonetics Studio -->
+      <section id="listeningWorkspace" class="workspace-pane hidden"></section>
+
+      <!-- Workspace 6: Reading Careful + Long + Banked Cloze + Synonyms Studio -->
+      <section id="readingWorkspace" class="workspace-pane hidden"></section>
+
+      <!-- Workspace 7: Full Real & Mock Exam Desk (24 Papers + 60 Special Predictions) -->
+      <section id="examWorkspace" class="workspace-pane hidden"></section>
+
+      <!-- Workspace 8: Hands-Free Ear-Grind Audio Studio (磨耳朵) -->
+      <section id="eargrindWorkspace" class="workspace-pane hidden"></section>
+
+      <!-- Mobile-Only Training Sub-Navigation Strip -->
+      <div id="mobileTrainingBar" class="mobile-training-bar hidden">
+        <button class="mtb-btn" data-mtab="writing">✍️ 写译</button>
+        <button class="mtb-btn" data-mtab="listening">🎧 听力</button>
+        <button class="mtb-btn" data-mtab="reading">📚 阅读</button>
+        <button class="mtb-btn" data-mtab="exam">📝 模考卡</button>
+      </div>
+    </main>
+
+    <!-- Mobile-Only 5-Tab Bottom Navigation Bar -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="手机底部导航">
+      <button class="mbn-item active" data-mnav="study">
+        <span class="mbn-ic">📖</span>
+        <span class="mbn-lbl">刷词</span>
+      </button>
+      <button class="mbn-item" data-mnav="eargrind">
+        <span class="mbn-ic">🎧</span>
+        <span class="mbn-lbl">磨耳朵</span>
+      </button>
+      <button class="mbn-item" data-mnav="ebb">
+        <span class="mbn-ic">⏰</span>
+        <span class="mbn-lbl">抗遗忘</span>
+      </button>
+      <button class="mbn-item" data-mnav="training">
+        <span class="mbn-ic">🎯</span>
+        <span class="mbn-lbl">专项</span>
+      </button>
+      <button class="mbn-item" data-mnav="planner">
+        <span class="mbn-ic">📊</span>
+        <span class="mbn-lbl">冲刺</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Unit / Lesson / Search Bottom Sheet -->
+  <div id="mobileUnitSheet" class="m-sheet hidden" role="dialog" aria-modal="true">
+    <div class="m-sheet-backdrop" data-close-msheet="1"></div>
+    <div class="m-sheet-panel">
+      <div class="m-sheet-handle"></div>
+      <div class="m-sheet-head">
+        <h3>📚 选词库 · 课时 · 搜词</h3>
+        <button class="icon-btn" data-close-msheet="1">✕</button>
+      </div>
+      <div id="mobileUnitSheetBody" class="m-sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Mindmap Modal -->
+  <div id="mindmapModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="mindmapModal"></div>
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <h3 id="mindmapModalTitle">词群导图</h3>
+        <button class="icon-btn" data-close="mindmapModal">✕</button>
+      </div>
+      <div class="modal-body mindmap-body">
+        <img id="mindmapModalImg" src="" alt="词群思维导图" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="settingsModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>⚙ 发音、跟读节奏与数据管理</h3>
+        <button class="icon-btn" data-close="settingsModal">✕</button>
+      </div>
+      <div class="modal-body settings-grid">
+        <div class="setting-row">
+          <label>口音偏好（单词真人发音）</label>
+          <select id="setAccent">
+            <option value="us">🇺🇸 美式发音 (US)</option>
+            <option value="uk">🇬🇧 英式发音 (UK)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>例句神经网络语音 (Edge Neural TTS)</label>
+          <select id="setVoice">
+            <option value="en-US-AndrewNeural">美音男声 · Andrew (自然流畅)</option>
+            <option value="en-US-AriaNeural">美音女声 · Aria (清晰标准)</option>
+            <option value="en-GB-RyanNeural">英音男声 · Ryan (纯正英伦)</option>
+            <option value="en-GB-SoniaNeural">英音女声 · Sonia (优雅播音)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>朗读语速</label>
+          <select id="setRate">
+            <option value="0.75">0.75x (慢速精听)</option>
+            <option value="0.9">0.90x (清晰跟读)</option>
+            <option value="1">1.00x (标准语速)</option>
+            <option value="1.15">1.15x (高效刷词)</option>
+            <option value="1.25">1.25x (极速冲刺)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>每个单词朗读次数</label>
+          <select id="setWordRepeat">
+            <option value="1">读 1 遍 → 跟读停顿 → 读例句</option>
+            <option value="2">读 2 遍 → 跟读停顿 → 读例句</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>单词后跟读停顿时长</label>
+          <select id="setWordPause">
+            <option value="400">0.4 秒 (极速流)</option>
+            <option value="800">0.8 秒 (标准跟读)</option>
+            <option value="1400">1.4 秒 (充分张嘴跟读)</option>
+            <option value="2200">2.2 秒 (深度模仿)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>自动连播模式 (A) 句后停顿 (Part 1)</label>
+          <select id="setAutoNextPause">
+            <option value="1000">1.0 秒后自动切下一词</option>
+            <option value="1800">1.8 秒后自动切下一词</option>
+            <option value="2600">2.6 秒后自动切下一词</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Part 2 (U11–U14) 速刷连播间隔</label>
+          <select id="setPart2AutoNext">
+            <option value="0">0 秒 (读完单词立即切下一个)</option>
+            <option value="300">0.3 秒 (极速速刷，推荐)</option>
+            <option value="600">0.6 秒 (轻停跟读)</option>
+            <option value="1000">1.0 秒 (从容跟读)</option>
+          </select>
+        </div>
+        <div class="setting-row checkbox-row">
+          <label><input type="checkbox" id="setAutoPlay" /> 切换单词时自动播音</label>
+        </div>
+        <div class="setting-row checkbox-row">
+          <label><input type="checkbox" id="setPlayExample" /> Part 1 自动播放例句</label>
+        </div>
+        <hr class="sep" />
+        <div class="setting-group-title">🖥 电脑端中间区域显示面积调节</div>
+        <div class="setting-row">
+          <label>快捷宽度档位</label>
+          <div class="width-preset-pills" id="widthPresetPills">
+            <button type="button" class="mini-pill" data-width-mode="compact">标准</button>
+            <button type="button" class="mini-pill" data-width-mode="wide">宽屏</button>
+            <button type="button" class="mini-pill" data-width-mode="ultra">超宽</button>
+            <button type="button" class="mini-pill" data-width-mode="full">铺满</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>自定义中间宽度：<strong id="stageWidthVal">1060px</strong></label>
+          <input type="range" id="setStageWidth" min="720" max="1600" step="20" value="1060" style="width:175px;accent-color:var(--book-red);" />
+        </div>
+        <div class="setting-row">
+          <label>词卡字号比例：<strong id="cardScaleVal">100%</strong></label>
+          <input type="range" id="setCardScale" min="90" max="125" step="5" value="100" style="width:175px;accent-color:var(--book-red);" />
+        </div>
+        <hr class="sep" />
+        <div class="setting-group-title">📡 局域网 Wi-Fi 手机 ↔ 电脑一键无感同步（6 位数字配对码）</div>
+        <div id="lanSyncDesktopBox" class="lan-sync-box hidden">
+          <div class="lan-wifi-banner">
+            <span class="lan-wifi-ic">📶</span>
+            <div class="lan-wifi-info">
+              <div class="lan-wifi-lbl">电脑当前连接的 Wi-Fi</div>
+              <div class="lan-wifi-name" id="lanDesktopWifiName">正在检测 Wi-Fi...</div>
+            </div>
+            <span class="lan-wifi-tip">手机连此 Wi-Fi 即可</span>
+          </div>
+          <div class="lan-code-showcase">
+            <div class="lan-code-head">
+              <span>🔒 本机专属 6 位数字配对码（在手机输入一次即可永久防串号）</span>
+              <div class="tr-btn-row">
+                <button type="button" id="btnCopyLanPair" class="mini-pill">📋 复制</button>
+                <button type="button" id="btnResetLanPair" class="mini-pill" title="换一组新的 6 位数字配对码">🔄 换码</button>
+              </div>
+            </div>
+            <div id="lanDesktopPairDigits" class="lan-digit-tiles" aria-label="6位数字配对码">
+              <span>-</span><span>-</span><span>-</span><i class="lan-digit-gap"></i><span>-</span><span>-</span><span>-</span>
+            </div>
+            <code id="lanDesktopPairCode" class="hidden"></code>
+          </div>
+          <div class="lan-url-row">
+            <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);white-space:nowrap;">本机地址</span>
+            <code id="lanDesktopUrlText">正在获取本机局域网地址...</code>
+            <button type="button" id="btnCopyLanUrl" class="mini-pill">📋 复制</button>
+          </div>
+          <div class="lan-sync-hint" id="lanDesktopMeta">手机连接同一 Wi-Fi 并输入上方 6 位数字后，电脑端将自动无感同步</div>
+        </div>
+        <div id="lanSyncMobileBox" class="lan-sync-box hidden">
+          <div class="lan-wifi-banner">
+            <span class="lan-wifi-ic">📶</span>
+            <div class="lan-wifi-info">
+              <div class="lan-wifi-lbl">同步 Wi-Fi 网络</div>
+              <div class="lan-wifi-name" id="lanMobileWifiName">请连接与电脑相同的 Wi-Fi</div>
+            </div>
+          </div>
+          <div class="lan-code-showcase mobile">
+            <div class="lan-code-head">
+              <span>🔒 当前绑定的 6 位数字配对码</span>
+            </div>
+            <div id="lanMobilePairDigits" class="lan-digit-tiles" aria-label="手机端当前6位配对码">
+              <span class="empty">·</span><span class="empty">·</span><span class="empty">·</span><i class="lan-digit-gap"></i><span class="empty">·</span><span class="empty">·</span><span class="empty">·</span>
+            </div>
+          </div>
+          <div class="lan-url-row">
+            <input type="tel" inputmode="numeric" pattern="[0-9]*" id="lanPairCodeInput" class="lan-url-input lan-num-input" maxlength="6" placeholder="输入电脑的 6 位数字配对码" autocomplete="off" />
+            <button type="button" id="btnLanDiscover" class="mini-pill">🔍 自动搜寻</button>
+          </div>
+          <div class="lan-url-row">
+            <input type="url" id="lanSyncUrlInput" class="lan-url-input" placeholder="电脑局域网地址（自动搜寻填充，无需手填）" />
+          </div>
+          <div class="setting-row checkbox-row" style="margin-top:2px;">
+            <label><input type="checkbox" id="chkLanAutoSync" checked /> 打开 App / 切回前台时自动无感同步</label>
+          </div>
+          <div class="lan-action-row">
+            <button type="button" id="btnLanSyncNow" class="btn-primary" style="flex:1;padding:9px 12px;font-size:13.5px;">🔄 立即与电脑双向同步</button>
+          </div>
+          <div class="lan-sync-hint" id="lanMobileStatus">请连接电脑同一个 Wi-Fi，输入电脑上的 6 位数字即可自动同步</div>
+        </div>
+        <hr class="sep" />
+        <div class="setting-group-title">⬆️ 应用版本与一键自动更新</div>
+        <div id="otaUpdateBox" class="ota-update-box">
+          <div id="otaDesktopBox" class="hidden">
+            <div class="ota-head">
+              <div>
+                <div class="ota-title">电脑端内置安卓分发服务</div>
+                <div class="ota-sub" id="otaDesktopVersion">正在检查已打包的安卓安装包...</div>
+              </div>
+              <button type="button" id="btnOtaDesktopRefresh" class="mini-pill">🔄 刷新</button>
+            </div>
+            <div class="lan-sync-hint" id="otaDesktopNotes">保持本电脑服务开启，手机连接同一个 Wi-Fi 后点「检查新版本」即可秒传安装包。</div>
+          </div>
+          <div id="otaMobileBox" class="hidden">
+            <div class="ota-head">
+              <div>
+                <div class="ota-title">当前已安装：<strong id="otaCurrentVer">v2.1.0 (210)</strong></div>
+                <div class="ota-sub">覆盖升级会完整保留学习记录与耳语断点</div>
+              </div>
+            </div>
+            <div class="ota-mode-row">
+              <button type="button" class="mini-pill active" data-ota-mode="lan">🏠 局域网电脑（默认）</button>
+              <button type="button" class="mini-pill" data-ota-mode="cloud">☁️ GitHub / 云端源</button>
+            </div>
+            <div id="otaCloudRow" class="lan-url-row hidden">
+              <input type="text" id="otaCloudUrlInput" class="lan-url-input" placeholder="默认：Lai0302/cet6-study-workbench（或自定义 version.json 链接）" autocomplete="off" />
+            </div>
+            <div class="lan-action-row">
+              <button type="button" id="btnOtaCheck" class="btn-primary" style="flex:1;padding:9px 12px;font-size:13.5px;">🔍 检查新版本</button>
+              <button type="button" id="btnOtaInstall" class="btn-primary ota-install-btn hidden" style="flex:1;padding:9px 12px;font-size:13.5px;">⬇️ 立即下载并安装</button>
+            </div>
+            <div id="otaReleaseCard" class="ota-release-card hidden"></div>
+            <div id="otaProgressWrap" class="ota-progress-wrap hidden">
+              <div class="ota-progress-track"><div id="otaProgressFill" class="ota-progress-fill" style="width:0%"></div></div>
+              <div id="otaProgressText" class="ota-progress-text">准备下载...</div>
+            </div>
+            <div class="lan-sync-hint" id="otaStatusText">默认从上方绑定的电脑一键获取最新版安装包；以后也可随时切为 GitHub 云端更新</div>
+          </div>
+        </div>
+        <hr class="sep" />
+        <div class="setting-actions">
+          <button id="btnExportProgress" class="btn-ghost">📤 导出学习进度 (JSON)</button>
+          <label class="btn-ghost file-label">📥 导入进度 <input type="file" id="importProgressFile" accept=".json" hidden /></label>
+          <button id="btnResetCurrentLesson" class="btn-danger-outline">重置当前课进度</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="shortcutsModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>⌨️ 键盘极速刷词快捷键</h3>
+        <button class="icon-btn" data-close="shortcutsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcuts-list">
+          <div class="sc-item"><kbd>→</kbd> / <kbd>Enter</kbd> / <kbd>J</kbd><span>记住了，直接切下一个并自动播音</span></div>
+          <div class="sc-item"><kbd>↓</kbd> / <kbd>X</kbd> / <kbd>K</kbd><span>标记模糊（加入本课回炉 &amp; 错词本）并切下一个</span></div>
+          <div class="sc-item"><kbd>←</kbd> / <kbd>H</kbd><span>返回上一个单词并重播</span></div>
+          <div class="sc-item"><kbd>Space</kbd><span>重播（单词 + 例句）；遮罩模式下先揭晓答案</span></div>
+          <div class="sc-item"><kbd>R</kbd><span>强制从头重播当前单词 + 例句</span></div>
+          <div class="sc-item"><kbd>W</kbd><span>仅播放单词读音</span></div>
+          <div class="sc-item"><kbd>S</kbd><span>仅播放例句读音</span></div>
+          <div class="sc-item"><kbd>E</kbd><span>依次朗读「扩」展词</span></div>
+          <div class="sc-item"><kbd>M</kbd><span>开启 / 关闭「遮罩自测模式」</span></div>
+          <div class="sc-item"><kbd>A</kbd><span>开启 / 关闭「自动连播模式」</span></div>
+          <div class="sc-item"><kbd>F</kbd><span>收藏 / 取消收藏当前单词</span></div>
+          <div class="sc-item"><kbd>G</kbd><span>打开 / 关闭本组「词群思维导图」</span></div>
+          <div class="sc-item"><kbd>B</kbd><span>展开 / 收起左侧目录栏</span></div>
+          <div class="sc-item"><kbd>/</kbd><span>快速搜索全书单词或中文释义</span></div>
+          <div class="sc-item"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd><span>立即保存全部学习进度到本地文件</span></div>
+          <div class="sc-item"><kbd>Esc</kbd><span>关闭弹窗或退出搜索框</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js?v=11"></script>
+  <script src="/training.js?v=11"></script>
+  <script src="/exams.js?v=11"></script>
+  <script src="/mobile.js?v=11"></script>
+</body>
+</html>

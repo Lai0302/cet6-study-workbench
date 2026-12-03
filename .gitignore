@@ -1,0 +1,21 @@
+# Personal progress, device pairing secrets & signing keystores (NEVER commit)
+data/user_progress.json
+data/sync_identity.json
+android/keystore.jks
+*.jks
+*.keystore
+
+# Python & IDE
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Generated runtime caches, heavy build artifacts & packaged binaries (distributed via Releases)
+audio_cache/
+work/
+dist/
+exams_pdf/
+*.apk
+*.idsig
+*.zip
